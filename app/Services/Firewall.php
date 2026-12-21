@@ -17,7 +17,8 @@ final readonly class Firewall
         #[Config('firewall.max_error_responses')] private int $maxErrorResponses,
         #[Config('firewall.error_response_window_seconds')] private int $errorResponseWindowSeconds,
         #[Config('firewall.error_response_block_minutes')] private int $errorResponseBlockMinutes,
-    ) {}
+    ) {
+    }
 
     public function isBlocked(string $ip): bool
     {
