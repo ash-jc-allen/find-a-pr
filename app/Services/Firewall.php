@@ -39,7 +39,7 @@ final readonly class Firewall
 
         $key = $this->rateLimiterKey($ip);
 
-        if (RateLimiter::hit($key, $this->errorResponseWindowSeconds) > $this->maxErrorResponses) {
+        if (RateLimiter::hit($key, decaySeconds: $this->errorResponseWindowSeconds) > $this->maxErrorResponses) {
             RateLimiter::clear($key);
 
             $this->block($ip, new HttpException($statusCode, 'Too many 403/404 responses.'), $this->errorResponseBlockMinutes);
