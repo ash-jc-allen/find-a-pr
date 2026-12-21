@@ -66,8 +66,7 @@ final class FirewallTest extends TestCase
         $this->get('/firewall-test/response')->assertNotFound();
         self::assertTrue($firewall->isBlocked('127.0.0.1'));
 
-        Exceptions::assertReported(static fn (IpBlockedException $exception): bool =>
-            $exception->getMessage() === 'Firewall blocked IP 127.0.0.1 for 3 minutes.'
+        Exceptions::assertReported(static fn (IpBlockedException $exception): bool => $exception->getMessage() === 'Firewall blocked IP 127.0.0.1 for 3 minutes.'
         );
 
         $this->get('/firewall-test/ok')->assertNotFound();
@@ -247,8 +246,7 @@ final class FirewallTest extends TestCase
 
         Exceptions::assertReportedCount(1);
 
-        Exceptions::assertReported(static fn (IpBlockedException $exception): bool =>
-            $exception->context() === ['ip' => '127.0.0.1', 'trigger' => HttpException::class]
+        Exceptions::assertReported(static fn (IpBlockedException $exception): bool => $exception->context() === ['ip' => '127.0.0.1', 'trigger' => HttpException::class]
             && $exception->getPrevious()->getStatusCode() === 403
             && $exception->getMessage() === 'Firewall blocked IP 127.0.0.1 for 3 minutes.'
         );
@@ -294,7 +292,8 @@ final class FirewallTest extends TestCase
     {
         return match ($exceptionClass) {
             CannotUpdateLockedPropertyException::class => new CannotUpdateLockedPropertyException('locked'),
-            MissingFileUploadsTraitException::class => new MissingFileUploadsTraitException(new class {
+            MissingFileUploadsTraitException::class => new MissingFileUploadsTraitException(new class
+            {
                 public function getName(): string
                 {
                     return 'test-component';
