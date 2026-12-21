@@ -29,4 +29,11 @@ final readonly class EnforceFirewall
 
         return $next($request);
     }
+
+    public function terminate(Request $request, Response $response): void
+    {
+        if ($this->enabled && $request->ip() !== null) {
+            $this->firewall->recordErrorResponse($request->ip(), $response->getStatusCode());
+        }
+    }
 }
