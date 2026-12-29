@@ -1,5 +1,12 @@
 {
     "private": true,
+    "devEngines": {
+        "packageManager": {
+            "name": "npm",
+            "version": ">=11.10.0",
+            "onFail": "error"
+        }
+    },
     "scripts": {
         "dev": "vite",
         "build": "vite build"

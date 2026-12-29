@@ -13,6 +13,12 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           fetch-depth: 1
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.21.0'
+          package-manager-cache: false
+      - name: Install npm with release age support
+        run: npm install --global npm@11.17.0
       - name: Install composer dependencies
         run: |
           composer install --no-scripts

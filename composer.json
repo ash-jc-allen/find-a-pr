@@ -9,6 +9,7 @@
         "abraham/twitteroauth": "^8.0",
         "ashallendesign/laravel-config-validator": "^2.2",
         "bugsnag/bugsnag-laravel": "^2.26.0",
+        "composer": ">=2.11.0",
         "doctrine/dbal": "^3.3",
         "guzzlehttp/guzzle": "^7.2",
         "laravel/framework": "^13.0",
@@ -62,6 +63,11 @@
         }
     },
     "config": {
+        "policy": {
+            "cooldown": {
+                "period": "7 days"
+            }
+        },
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,

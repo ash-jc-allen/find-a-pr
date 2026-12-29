@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "27ff36d95a358c42e6dbfdf65e9f64a2",
+    "content-hash": "46b8a709641a4276a70f310c350e940a",
     "packages": [
         {
             "name": "abraham/twitteroauth",
@@ -11015,7 +11015,8 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "~8.5.12"
+        "php": "~8.5.12",
+        "composer": ">=2.11.0"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"
